@@ -35,8 +35,8 @@ jobs:
     env:
       BASE_DE_PRUEBA: postgres://visag:visag_ci@localhost:5432/visagqa_tienda
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: mkdir -p reportes/servidores
@@ -45,7 +45,7 @@ jobs:
       - run: npm run typecheck
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --project=tienda --project=inventario
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reporte-navegador-local
@@ -74,15 +74,15 @@ jobs:
     env:
       BASE_DE_PRUEBA: postgres://visag:visag_ci@localhost:5432/visagqa_tienda
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: mkdir -p reportes/servidores
       - uses: ./.github/actions/copias-locales
       - run: npm ci
       - run: npm run api:local
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reporte-api-local
@@ -95,8 +95,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci
@@ -105,7 +105,7 @@ jobs:
         run: npx playwright test --project=en-linea
       - if: success() || steps.navegador.conclusion == 'failure'
         run: npm run api:en-linea
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reporte-en-linea

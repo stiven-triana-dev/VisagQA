@@ -5,13 +5,13 @@ runs:
   using: composite
   steps:
     - name: Descargar VisagShop
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: stiven-triana-dev/VisagShop
         path: tienda-app
 
     - name: Descargar VisagStock
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: stiven-triana-dev/VisagStock
         path: inventario-app
