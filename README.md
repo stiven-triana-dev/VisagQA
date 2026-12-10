@@ -10,7 +10,7 @@ Cada proyecto ya tiene pruebas por dentro (unitarias y de integración). Lo que 
 iniciar sesión con cada rol. Y también **por debajo, directamente contra sus APIs**, con Postman. Eso es
 lo que hace este repositorio, como lo haría un analista QA.
 
-![Reporte de Playwright con las 45 pruebas pasando](docs/reporte.png)
+![Reporte de Playwright con las pruebas pasando](docs/reporte.png)
 
 ## Estado
 
@@ -20,8 +20,9 @@ lo que hace este repositorio, como lo haría un analista QA.
 | 2 | VisagStock (administrador e invitado) y UniGest (tres roles) | ✅ 18 pruebas |
 | 3 | APIs de las cuatro aplicaciones con Postman y Newman | ✅ 97 peticiones, 117 comprobaciones |
 | 4 | GitHub Actions, prueba diaria en línea y reportes | ✅ En cada cambio y de lunes a viernes |
+| 5 | Vigilar todo lo publicado: también VisagShop, VisagCompras y el portafolio | ✅ 3 pruebas |
 
-**45 pruebas de navegador y 117 comprobaciones de API. Encontraron 6 errores reales, y ya están corregidos
+**48 pruebas de navegador y 117 comprobaciones de API. Encontraron 6 errores reales, y ya están corregidos
 en cada proyecto.**
 
 ## Tres grupos de pruebas
@@ -30,7 +31,7 @@ en cada proyecto.**
 | --- | --- | --- |
 | `tienda` | Una **copia de VisagShop** con una base PostgreSQL de prueba | Aquí sí se escriben datos: pedidos, cuentas, cambios de estado. |
 | `inventario` | Una **copia de VisagStock sobre la misma base** de la tienda de prueba | Igual que en producción: VisagStock lee los productos y tallas que creó VisagShop. Es una prueba de integración entre las dos aplicaciones. |
-| `en-linea` | Las aplicaciones **publicadas** (UniGest y VisagStock) | **Solo lectura.** Las ven reclutadores, así que no se crea ni se cambia nada: UniGest solo se consulta y en VisagStock se usa la cuenta de invitado, que nunca guarda. |
+| `en-linea` | Las aplicaciones **publicadas** (UniGest, VisagStock, VisagShop, VisagCompras y el portafolio) | **Solo lectura.** Las ven reclutadores, así que no se crea ni se cambia nada: UniGest solo se consulta y en VisagStock se usa la cuenta de invitado, que nunca guarda. |
 
 ### `tienda` — VisagShop
 
@@ -110,7 +111,8 @@ Las pruebas corren solas en GitHub, sin abrir mi computador. Están en
 | --- | --- | --- |
 | **Navegador · tienda e inventario** | En cada cambio que subo y a mano | Descarga VisagShop y VisagStock, los arranca sobre un PostgreSQL temporal y corre las 35 pruebas de `tienda` e `inventario`. |
 | **API · copias locales** | En cada cambio que subo y a mano | Lo mismo, con su propia base, y corre las colecciones de VisagShop y VisagStock administrador. |
-| **En línea** | **De lunes a viernes a las 7:00 a. m.** (hora de Colombia) y a mano | Corre las 10 pruebas de `en-linea` y las APIs de UniGest, VisagStock invitado y VisagAssist contra lo publicado. Si una aplicación se cae, el sello de arriba se pone rojo. |
+| **En línea** | **De lunes a viernes a las 7:00 a. m.** (hora de Colombia) y a mano | Corre las 13 pruebas de `en-linea` y las APIs de UniGest, VisagStock invitado y VisagAssist contra lo publicado. Si una aplicación se cae, el sello de arriba se pone rojo. |
+| **Mantener activo el horario** | Con cada corrida del horario | GitHub apaga las tareas programadas de un repositorio que pasa 60 días sin cambios. Este trabajo le pide a GitHub que la deje activa, sin hacer commits. |
 
 - **Ninguna clave real:** las copias usan las mismas claves de prueba de siempre y una base que se borra al
   terminar. Lo publicado solo se lee.
@@ -203,6 +205,9 @@ npm run typecheck         # revisa los tipos de TypeScript
     nuevas de la tienda y del inventario, y cada mañana de lunes a viernes se revisa lo publicado. Separé
     los trabajos para que cada uno arranque con su propia base y sus propios límites: si las pruebas de
     navegador y las de API compartieran la tienda, gastarían juntas los 10 pedidos por hora.
+13. **Lo que funciona hoy puede apagarse solo mañana.** Un proyecto publicado no se rompe solo por el
+    código: también se vencen horarios, llaves y versiones. Por eso la revisión diaria mira todo lo que
+    publico y se mantiene activa sola; si algo se cae, GitHub me avisa por correo.
 
 ## Problemas que tuve y cómo los resolví
 
@@ -223,6 +228,8 @@ npm run typecheck         # revisa los tipos de TypeScript
 | A mitad de las pruebas la sesión de UniGest se perdió con **401**. | Render estaba reiniciando UniGest para publicar la corrección de la versión. | Esperar a que el estado responda la versión nueva antes de volver a correr las pruebas. |
 | No podía probar el trabajo **En línea** en la rama temporal. | Ese trabajo solo corre con el horario o a mano, y el botón para correrlo a mano solo aparece cuando el archivo ya está en `main`. | Mientras probaba, lo activé también para la rama temporal; cuando pasó en verde lo quité y fusioné. |
 | TypeScript pedía la extensión `.js` en cada `import`. | Con `moduleResolution: nodenext` los `import` relativos deben llevarla. | Usar `moduleResolution: bundler`, que es como Playwright carga los archivos. |
+| La revisión diaria podía apagarse sola sin avisar. | GitHub desactiva las tareas programadas de un repositorio público cuando pasan 60 días sin cambios, y este repositorio casi no cambia. | Un trabajo del mismo horario llama a la API de GitHub para volver a activarla (`gh api --method PUT …/enable`). No hace commits, así que no aparece ningún otro autor en el repositorio. |
+| Solo vigilaba 3 de mis 6 páginas publicadas. | Las pruebas en línea nacieron para UniGest y VisagStock. | `publicadas.spec.ts` revisa también VisagShop, VisagCompras y el portafolio: que respondan, que muestren su contenido y que lo privado siga cerrado. |
 
 ## Seguridad de las dependencias
 

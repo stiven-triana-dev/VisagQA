@@ -111,3 +111,14 @@ jobs:
           name: reporte-en-linea
           path: reportes/
           retention-days: 14
+
+  mantener-horario:
+    name: Mantener activo el horario
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/pruebas.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

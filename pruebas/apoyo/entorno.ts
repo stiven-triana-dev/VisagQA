@@ -22,6 +22,8 @@ export const EN_LINEA = {
   inventario: 'https://visagstock.onrender.com',
   unigest: process.env.UNIGEST_URL ?? 'https://unigest-d9zx.onrender.com',
   claveDemoUnigest: 'Demo-UniGest-2026',
+  compras: 'https://visagcompras.onrender.com',
+  portafolio: 'https://stiven-triana-dev.github.io/',
 };
 
 export const JEAN = {
