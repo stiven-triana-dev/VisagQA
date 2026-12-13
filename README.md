@@ -27,6 +27,30 @@ en cada proyecto.**
 
 ## Tres grupos de pruebas
 
+```mermaid
+flowchart LR
+    subgraph GA["GitHub Actions"]
+        PW["Playwright<br/>48 pruebas de navegador"]
+        NW["Newman<br/>117 comprobaciones de API"]
+    end
+    subgraph Local["Copias locales con PostgreSQL de prueba"]
+        T["VisagShop"]
+        I["VisagStock"]
+        T --- DB[("misma base<br/>de prueba")]
+        I --- DB
+    end
+    subgraph Linea["Publicadas, solo lectura"]
+        U["UniGest"]
+        S["VisagShop"]
+        V["VisagStock invitado"]
+        C["VisagCompras"]
+        P["Portafolio"]
+    end
+    PW -->|tienda e inventario| Local
+    NW -->|APIs| Local
+    PW -->|en-linea, lunes a viernes| Linea
+```
+
 | Grupo | Contra qué corre | Regla |
 | --- | --- | --- |
 | `tienda` | Una **copia de VisagShop** con una base PostgreSQL de prueba | Aquí sí se escriben datos: pedidos, cuentas, cambios de estado. |
