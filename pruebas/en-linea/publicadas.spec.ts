@@ -24,6 +24,18 @@ test.describe('Aplicaciones publicadas responden', () => {
     await expect(page).toHaveTitle('VisagCompras · API');
   });
 
+  test('VisagTRM está en pie y rechaza a quien no trae sus claves', async ({ request }) => {
+    const estado = await request.get(`${EN_LINEA.bot}/api/estado`, { timeout: 180_000 });
+    expect(estado.status()).toBe(200);
+    expect(await estado.json()).toEqual({ estado: 'ok' });
+
+    const webhook = await request.post(`${EN_LINEA.bot}/telegram/webhook`, { data: { update_id: 1 } });
+    expect(webhook.status()).toBe(401);
+
+    const revision = await request.post(`${EN_LINEA.bot}/tareas/revisar`);
+    expect(revision.status()).toBe(401);
+  });
+
   test('el portafolio carga y enlaza las aplicaciones publicadas', async ({ page }) => {
     await page.goto(EN_LINEA.portafolio);
     await expect(page).toHaveTitle(/Stiven Triana/);

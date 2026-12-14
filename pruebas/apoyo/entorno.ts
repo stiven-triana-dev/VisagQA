@@ -23,6 +23,7 @@ export const EN_LINEA = {
   unigest: process.env.UNIGEST_URL ?? 'https://unigest-d9zx.onrender.com',
   claveDemoUnigest: 'Demo-UniGest-2026',
   compras: 'https://visagcompras.onrender.com',
+  bot: 'https://visagtrm.onrender.com',
   portafolio: 'https://stiven-triana-dev.github.io/',
 };
 

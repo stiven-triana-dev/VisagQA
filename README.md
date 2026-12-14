@@ -20,9 +20,9 @@ lo que hace este repositorio, como lo haría un analista QA.
 | 2 | VisagStock (administrador e invitado) y UniGest (tres roles) | ✅ 18 pruebas |
 | 3 | APIs de las cuatro aplicaciones con Postman y Newman | ✅ 97 peticiones, 117 comprobaciones |
 | 4 | GitHub Actions, prueba diaria en línea y reportes | ✅ En cada cambio y de lunes a viernes |
-| 5 | Vigilar todo lo publicado: también VisagShop, VisagCompras y el portafolio | ✅ 3 pruebas |
+| 5 | Vigilar todo lo publicado: también VisagShop, VisagCompras, el bot VisagTRM y el portafolio | ✅ 4 pruebas |
 
-**48 pruebas de navegador y 117 comprobaciones de API. Encontraron 6 errores reales, y ya están corregidos
+**49 pruebas de navegador y 117 comprobaciones de API. Encontraron 6 errores reales, y ya están corregidos
 en cada proyecto.**
 
 ## Tres grupos de pruebas
@@ -30,7 +30,7 @@ en cada proyecto.**
 ```mermaid
 flowchart LR
     subgraph GA["GitHub Actions"]
-        PW["Playwright<br/>48 pruebas de navegador"]
+        PW["Playwright<br/>49 pruebas de navegador"]
         NW["Newman<br/>117 comprobaciones de API"]
     end
     subgraph Local["Copias locales con PostgreSQL de prueba"]
@@ -44,6 +44,7 @@ flowchart LR
         S["VisagShop"]
         V["VisagStock invitado"]
         C["VisagCompras"]
+        B["Bot VisagTRM"]
         P["Portafolio"]
     end
     PW -->|tienda e inventario| Local
@@ -55,7 +56,7 @@ flowchart LR
 | --- | --- | --- |
 | `tienda` | Una **copia de VisagShop** con una base PostgreSQL de prueba | Aquí sí se escriben datos: pedidos, cuentas, cambios de estado. |
 | `inventario` | Una **copia de VisagStock sobre la misma base** de la tienda de prueba | Igual que en producción: VisagStock lee los productos y tallas que creó VisagShop. Es una prueba de integración entre las dos aplicaciones. |
-| `en-linea` | Las aplicaciones **publicadas** (UniGest, VisagStock, VisagShop, VisagCompras y el portafolio) | **Solo lectura.** Las ven reclutadores, así que no se crea ni se cambia nada: UniGest solo se consulta y en VisagStock se usa la cuenta de invitado, que nunca guarda. |
+| `en-linea` | Las aplicaciones **publicadas** (UniGest, VisagStock, VisagShop, VisagCompras, el bot VisagTRM y el portafolio) | **Solo lectura.** Las ven reclutadores, así que no se crea ni se cambia nada: UniGest solo se consulta y en VisagStock se usa la cuenta de invitado, que nunca guarda. |
 
 ### `tienda` — VisagShop
 
@@ -135,7 +136,7 @@ Las pruebas corren solas en GitHub, sin abrir mi computador. Están en
 | --- | --- | --- |
 | **Navegador · tienda e inventario** | En cada cambio que subo y a mano | Descarga VisagShop y VisagStock, los arranca sobre un PostgreSQL temporal y corre las 35 pruebas de `tienda` e `inventario`. |
 | **API · copias locales** | En cada cambio que subo y a mano | Lo mismo, con su propia base, y corre las colecciones de VisagShop y VisagStock administrador. |
-| **En línea** | **De lunes a viernes a las 7:00 a. m.** (hora de Colombia) y a mano | Corre las 13 pruebas de `en-linea` y las APIs de UniGest, VisagStock invitado y VisagAssist contra lo publicado. Si una aplicación se cae, el sello de arriba se pone rojo. |
+| **En línea** | **De lunes a viernes a las 7:00 a. m.** (hora de Colombia) y a mano | Corre las 14 pruebas de `en-linea` y las APIs de UniGest, VisagStock invitado y VisagAssist contra lo publicado. Si una aplicación se cae, el sello de arriba se pone rojo. |
 | **Mantener activo el horario** | Con cada corrida del horario | GitHub apaga las tareas programadas de un repositorio que pasa 60 días sin cambios. Este trabajo le pide a GitHub que la deje activa, sin hacer commits. |
 
 - **Ninguna clave real:** las copias usan las mismas claves de prueba de siempre y una base que se borra al
