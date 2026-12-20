@@ -24,5 +24,17 @@
     "newman": "^6.2.3",
     "newman-reporter-htmlextra": "^1.23.1",
     "typescript": "7.0.2"
+  },
+  "overrides": {
+    "postman-runtime": "7.57.0",
+    "postman-collection": "5.3.1",
+    "postman-collection-transformer": "4.1.14",
+    "node-forge": "^1.4.4",
+    "handlebars": "^4.7.10",
+    "lodash": "^4.18.1",
+    "qs": "^6.16.1",
+    "flatted": "^3.4.3",
+    "semver": "^7.8.6",
+    "uuid": "^11.1.1"
   }
 }
