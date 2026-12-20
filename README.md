@@ -258,8 +258,13 @@ npm run typecheck         # revisa los tipos de TypeScript
 
 ## Seguridad de las dependencias
 
-`npm audit` avisa de vulnerabilidades en paquetes internos de Newman (por ejemplo `lodash`,
-`node-forge` y `csv-parse`). Las revisé: Newman solo corre en mi computador y en GitHub Actions, ejecuta
-**mis propias colecciones** contra mis aplicaciones y no recibe datos de terceros ni llega a producción, así
-que el riesgo es bajo. Lo dejo escrito en vez de esconderlo, y lo vuelvo a revisar cuando Newman publique
-una versión nueva.
+`npm audit` avisaba de 22 vulnerabilidades en paquetes internos de Newman. Newman 6.2.3 ya es la última
+versión y fija librerías viejas, así que actualizarlo no bastaba. Con `overrides` en `package.json` subí
+`postman-runtime`, `postman-collection` y el transformador a sus últimas versiones, y forcé `node-forge`,
+`handlebars`, `lodash`, `qs`, `flatted`, `semver` y `uuid` a versiones corregidas. Después corrí las
+colecciones contra las aplicaciones en línea para comprobar que todo siguiera funcionando.
+
+Quedan 2: `@faker-js/faker` 5 y `csv-parse` 4. Ni la última versión de Postman las actualiza, y las nuevas
+cambian tanto que Newman dejaría de funcionar. Newman solo corre en mi computador y en GitHub Actions,
+ejecuta **mis propias colecciones** y no llega a producción, así que el riesgo es bajo. Descarté esas dos
+alertas en GitHub explicando el motivo, y las vuelvo a revisar cuando Postman las actualice.
