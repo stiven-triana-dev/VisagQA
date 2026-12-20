@@ -12,6 +12,9 @@ concurrency:
   group: pruebas-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   navegador-local:
     name: Navegador · tienda e inventario (copias locales)
